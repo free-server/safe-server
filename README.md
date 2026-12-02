@@ -16,7 +16,7 @@ This is "safe-server", an automated server setup project that installs and confi
 Key features:
 
 - Automated installation script (`install-shadowsocks-spdy.sh`)
-- Let's Encrypt SSL certificate integration
+- Let's Encrypt SSL certificate integration ([renewal setup and troubleshooting](docs/certificate-renewal.md))
 - User management scripts for creating/deleting users
 - Auto-update functionality
 - Service monitoring and auto-restart via cron jobs

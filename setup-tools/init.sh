@@ -9,7 +9,7 @@ echoS "Write to crontab for auto restart"
 
 /bin/bash ${binDir}/cron-cleanup-var-log-daily-generate-cron.d  2>&1 >> ${loggerStdoutFile}
 
-catchError=$(/bin/bash ${binDir}/cron-renew-letsencrypt.sh  2>&1 >> ${loggerStdoutFile})
+/bin/bash "${binDir}/cron-renew-letsencrypt.sh" >> "${loggerStdoutFile}" 2>&1 || exit $?
 
 # smart service watcher for every 2 minutes
 catchError=$(/bin/bash ${binDir}/cron-shadowsocks-r-forever-process-running-generate-cron.d.sh  2>&1 >> ${loggerStdoutFile})

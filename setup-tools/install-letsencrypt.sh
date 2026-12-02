@@ -74,8 +74,7 @@ getCert() {
 }
 
 enableAutoRenew() {
-    echo "6 50 *  * 1 root ${binDir}/renew-letsencrypt.sh" > /etc/cron.d/renew_letsencrypt
-    # run for first time
+    /bin/bash "${binDir}/cron-renew-letsencrypt.sh"
 }
 
 checkIfCertFetchSuccess(){
@@ -93,7 +92,7 @@ checkIfCertFetchSuccess(){
 
 sendSSHConnectionSignal
 
-main "$@"
+main "$@" || exit $?
 
 
 exit 0
